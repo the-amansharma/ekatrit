@@ -1,0 +1,248 @@
+@import url("https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap");
+@import "tailwindcss" source(none);
+@source ".";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --radius-2xl: calc(var(--radius) + 12px);
+  --radius-3xl: calc(var(--radius) + 20px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-deep: var(--primary-deep);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-display: "Source Serif 4", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Figtree", "Segoe UI", sans-serif;
+}
+
+:root {
+  --radius: 1.15rem;
+  --page-pad: clamp(1.1rem, 5vw, 1.5rem);
+  --background: oklch(0.965 0.016 88);
+  --foreground: oklch(0.28 0.04 250);
+  --card: oklch(0.995 0.006 90);
+  --card-foreground: oklch(0.28 0.04 250);
+  --popover: oklch(0.995 0.006 90);
+  --popover-foreground: oklch(0.28 0.04 250);
+  --primary: oklch(0.33 0.062 250);
+  --primary-deep: oklch(0.27 0.055 250);
+  --primary-foreground: oklch(0.985 0.01 90);
+  --secondary: oklch(0.94 0.018 88);
+  --secondary-foreground: oklch(0.3 0.045 250);
+  --muted: oklch(0.935 0.016 88);
+  --muted-foreground: oklch(0.45 0.035 250);
+  --accent: oklch(0.72 0.1 82);
+  --accent-foreground: oklch(0.28 0.04 250);
+  --gold: oklch(0.7 0.11 82);
+  --gold-soft: oklch(0.93 0.05 85);
+  --success: oklch(0.5 0.08 155);
+  --success-foreground: oklch(0.98 0.01 90);
+  --destructive: oklch(0.48 0.12 25);
+  --destructive-foreground: oklch(0.98 0.01 90);
+  --border: oklch(0.88 0.02 88);
+  --input: oklch(0.88 0.02 88);
+  --ring: oklch(0.7 0.11 82);
+  --shadow-soft: 0 12px 36px -20px oklch(0.28 0.05 250 / 0.45);
+  --shadow-card: 0 22px 50px -24px oklch(0.28 0.05 250 / 0.4);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    text-wrap: pretty;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  [data-app-frame] {
+    isolation: isolate;
+    color-scheme: light;
+    background:
+      radial-gradient(90% 42% at 80% -8%, oklch(0.72 0.1 82 / 0.22), transparent 58%),
+      radial-gradient(70% 36% at 8% 0%, oklch(0.4 0.06 250 / 0.08), transparent 50%),
+      var(--background);
+  }
+
+  [data-app-frame]::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    opacity: 0.22;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  }
+
+  .hit {
+    min-height: 44px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@utility surface-navy {
+  background-color: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+@utility shadow-card {
+  box-shadow: var(--shadow-card);
+}
+
+@utility hairline {
+  box-shadow: inset 0 0 0 1px oklch(0.7 0.11 82 / 0.42);
+}
+
+@utility gold-rule {
+  height: 1px;
+  width: 2.75rem;
+  background: linear-gradient(90deg, oklch(0.7 0.11 82), oklch(0.7 0.11 82 / 0.05));
+}
+
+@utility plaque {
+  background:
+    radial-gradient(80% 70% at 100% 0%, oklch(0.7 0.11 82 / 0.18), transparent 55%),
+    linear-gradient(165deg, oklch(0.38 0.06 250), oklch(0.27 0.055 250));
+  color: var(--color-primary-foreground);
+  box-shadow:
+    inset 0 0 0 1px oklch(0.7 0.11 82 / 0.35),
+    0 22px 50px -24px oklch(0.22 0.05 250 / 0.55);
+}
+
+@utility memorial {
+  background:
+    linear-gradient(180deg, oklch(0.32 0.045 250 / 0.06), transparent 40%),
+    oklch(0.99 0.008 90);
+  box-shadow:
+    inset 0 0 0 1px oklch(0.7 0.11 82 / 0.28),
+    var(--shadow-soft);
+}
+
+@utility glass {
+  background: oklch(0.995 0.004 90 / 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid oklch(0.9 0.015 88);
+  box-shadow: var(--shadow-soft);
+}
+
+@utility spatial-field {
+  background-color: var(--color-background);
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes shimmer-move {
+  0% {
+    transform: translateX(-120%) skewX(-12deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-12deg);
+  }
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@utility animate-soft-pulse {
+  animation: soft-pulse 2.6s ease-in-out infinite;
+}
+
+@utility animate-float {
+  animation: float-y 3.2s ease-in-out infinite;
+}
+
+@utility shimmer-sweep {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 40%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      oklch(0.95 0.04 85 / 0.18),
+      transparent
+    );
+    animation: shimmer-move 3.8s ease-in-out infinite;
+  }
+}
